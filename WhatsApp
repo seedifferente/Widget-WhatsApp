@@ -1,0 +1,173 @@
+<!-- ========================================================================= -->
+<!-- INICIO DEL WIDGET FLOTANTE DE WHATSAPP DINÁMICO                           -->
+<!-- Pegar este código exactamente antes de la etiqueta </body> de tu index    -->
+<!-- ========================================================================= -->
+
+<!-- Estilos 100% aislados para no alterar el diseño de tu página -->
+<style>
+  #wa-dynamic-widget {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    font-family: Arial, sans-serif;
+  }
+  #wa-bubble-container {
+    background-color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-radius: 16px;
+    padding: 12px 20px;
+    position: relative;
+    max-width: 280px;
+    text-align: center;
+    border: 1px solid #f3f4f6;
+  }
+  #wa-bubble-phrase {
+    color: #1f2937;
+    font-weight: bold;
+    font-size: 14px;
+    transition: opacity 0.2s ease-in-out;
+    display: block;
+    line-height: 1.4;
+  }
+  /* Triángulo apuntando al botón */
+  #wa-bubble-container::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    right: 32px;
+    width: 12px;
+    height: 12px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f3f4f6;
+    border-right: 1px solid #f3f4f6;
+    transform: rotate(45deg);
+  }
+  #wa-button-link {
+    background-color: #25D366;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    box-shadow: 0 10px 20px rgba(37,211,102,0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  #wa-button-link:hover {
+    background-color: #20b858;
+    transform: scale(1.05);
+  }
+  #wa-button-tooltip {
+    font-weight: bold;
+    font-size: 15px;
+    transition: opacity 0.2s ease-in-out;
+  }
+  .wa-icon-svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+  
+  /* Ajuste responsivo para móviles pequeños */
+  @media (max-width: 480px) {
+    #wa-dynamic-widget { bottom: 16px; right: 16px; }
+    #wa-bubble-container { max-width: 240px; }
+    #wa-bubble-phrase { font-size: 13px; }
+    #wa-button-tooltip { font-size: 14px; }
+  }
+</style>
+
+<div id="wa-dynamic-widget">
+    <!-- Burbuja con la frase -->
+    <div id="wa-bubble-container">
+        <span id="wa-bubble-phrase">¿Listo para trasformar tus finanzas?</span>
+    </div>
+
+    <!-- Botón CTA con Tooltip -->
+    <a id="wa-button-link" href="#" target="_blank">
+        <svg class="wa-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+        </svg>
+        <span id="wa-button-tooltip">Quiero mi asesoría personalizada gratis &rarr;</span>
+    </a>
+</div>
+
+<!-- Lógica JavaScript Anti-Lag y Scroll 40% -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Textos para cada sección
+        const waSections = [
+            { id: 'hero', phrase: '¿Listo para trasformar tus finanzas?', tooltip: 'Quiero mi asesoría personalizada gratis &rarr;', msg: 'Hola, quiero reservar mi asesoría personalizada gratuita.' },
+            { id: 'beneficios', phrase: '¿Te identificas con estos beneficios?', tooltip: 'Si, necesito una asesoría &rarr;', msg: 'Hola, quiero reservar una asesoría personalizada.' },
+            { id: 'comofunciona', phrase: '¿Quieres saber si esta inversión es para ti?', tooltip: 'Pregúntanos sin compromiso &rarr;', msg: 'Hola, quiero reservar una asesoría para descubrir mi perfil de riesgo.' },
+            { id: 'confianza', phrase: 'Ellos ya lo lograron. ¿Tú también quieres?', tooltip: 'Si, Quiero resultados así &rarr;', msg: 'Hola, quiero reservar mi asesoría personalizada ahora.' },
+            { id: 'faq', phrase: '¿Tienes más preguntas?', tooltip: 'Escríbenos, te respondemos rápido &rarr;', msg: 'Hola, quiero reservar mi asesoría para resolver dudas.' },
+            { id: 'cta-final', phrase: '¡Estas a un solo paso!', tooltip: 'Agenda tu asesoría ahora &rarr;', msg: 'Hola, quiero reservar mi asesoría gratuita ahora.' }
+        ];
+
+        const phraseEl = document.getElementById('wa-bubble-phrase');
+        const tooltipEl = document.getElementById('wa-button-tooltip');
+        const linkEl = document.getElementById('wa-button-link');
+        
+        // Coloca aquí tu número de WhatsApp
+        const phoneNumber = "573024782828"; 
+        let currentSectionId = ''; 
+
+        function checkScrollPosition() {
+            // Línea del 40% superior de la pantalla
+            const triggerLine = window.innerHeight * 0.40;
+            
+            // Asume por defecto la primera sección
+            let activeData = waSections[0];
+
+            // Lee desde la última sección hacia arriba
+            for (let i = waSections.length - 1; i >= 0; i--) {
+                const sectionHtml = document.getElementById(waSections[i].id);
+                if (sectionHtml) {
+                    const rect = sectionHtml.getBoundingClientRect();
+                    // Si el tope de la sección pasa la línea del 40%
+                    if (rect.top <= triggerLine) {
+                        activeData = waSections[i];
+                        break; 
+                    }
+                }
+            }
+
+            // Sistema Anti-Lag: Solo ejecuta el cambio si cambia de sección
+            if (currentSectionId !== activeData.id) {
+                currentSectionId = activeData.id;
+                
+                // Efecto Fade Out
+                phraseEl.style.opacity = '0';
+                tooltipEl.style.opacity = '0';
+
+                // Espera 200ms, actualiza textos y URLs, y hace Fade In
+                setTimeout(() => {
+                    phraseEl.textContent = activeData.phrase;
+                    tooltipEl.innerHTML = activeData.tooltip; 
+                    linkEl.href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(activeData.msg)}`;
+                    
+                    phraseEl.style.opacity = '1';
+                    tooltipEl.style.opacity = '1';
+                }, 200); 
+            }
+        }
+
+        // Listener optimizado para móviles (passive: true)
+        window.addEventListener('scroll', checkScrollPosition, { passive: true });
+        
+        // Ejecución inicial al cargar la página
+        checkScrollPosition();
+    });
+</script>
+
+<!-- ========================================================================= -->
+<!-- FIN DEL WIDGET FLOTANTE DE WHATSAPP DINÁMICO                              -->
+<!-- ========================================================================= -->
